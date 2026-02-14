@@ -217,6 +217,10 @@ export async function launchOpenClawChrome(
     // Stealth: hide navigator.webdriver from automation detection (#80)
     args.push("--disable-blink-features=AutomationControlled");
 
+    if (resolved.userAgent) {
+      args.push(`--user-agent=${resolved.userAgent}`);
+    }
+
     // Always open a blank tab to ensure a target exists.
     args.push("about:blank");
 

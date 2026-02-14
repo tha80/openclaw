@@ -65,6 +65,8 @@ Browser settings live in `~/.openclaw/openclaw.json`.
     defaultProfile: "chrome",
     color: "#FF4500",
     headless: false,
+    // Override User-Agent to avoid "HeadlessChrome" detection when headless: true
+    // userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     noSandbox: false,
     attachOnly: false,
     executablePath: "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",

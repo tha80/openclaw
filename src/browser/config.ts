@@ -29,6 +29,7 @@ export type ResolvedBrowserConfig = {
   headless: boolean;
   noSandbox: boolean;
   attachOnly: boolean;
+  userAgent?: string;
   defaultProfile: string;
   profiles: Record<string, BrowserProfileConfig>;
 };
@@ -181,6 +182,7 @@ export function resolveBrowserConfig(
   const noSandbox = cfg?.noSandbox === true;
   const attachOnly = cfg?.attachOnly === true;
   const executablePath = cfg?.executablePath?.trim() || undefined;
+  const userAgent = cfg?.userAgent?.trim() || undefined;
 
   const defaultProfileFromConfig = cfg?.defaultProfile?.trim() || undefined;
   // Use legacy cdpUrl port for backward compatibility when no profiles configured
@@ -210,6 +212,7 @@ export function resolveBrowserConfig(
     headless,
     noSandbox,
     attachOnly,
+    userAgent,
     defaultProfile,
     profiles,
   };
